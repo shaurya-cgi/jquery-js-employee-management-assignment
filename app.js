@@ -1,60 +1,65 @@
 $(document).ready(function () {
 
+
+    let employeeDataTable = $("#employeeTable").DataTable({
+        pageLength: 5
+    });
+
     let employees = JSON.parse(
         localStorage.getItem("employees")
     ) || [];
-
+    
     let activities = JSON.parse(
         localStorage.getItem("activities")
     ) || [];
-
+    
     let selectedEmployeeId = null;
-
+    
     function saveEmployees() {
-
+        
         localStorage.setItem(
             "employees",
             JSON.stringify(employees)
         );
 
     }
-
+    
     function saveActivities() {
-
+        
         localStorage.setItem(
             "activities",
             JSON.stringify(activities)
         );
 
     }
-
-
+    
+    
     renderEmployees();
     renderActivities();
     updateDashboard();
-
+    
     $("#employeeForm").submit(function (e) {
-
+        
         e.preventDefault();
 
         let employee = {
-
+            
             id: Date.now(),
-
+            
             name: $("#name").val(),
-
+            
             email: $("#email").val(),
-
+            
             department: $("#department").val(),
-
+            
             salary: Number($("#salary").val()),
-
+            
             joiningDate: $("#joiningDate").val()
-
+            
         };
-
+        
         employees.push(employee);
-
+        
         activities.unshift({
 
             dateTime: new Date().toLocaleString(),
@@ -83,20 +88,24 @@ $(document).ready(function () {
 
 
     $("#employeeTable").on(
-        "click",
-        ".deleteBtn",
-        function(){
+    "click",
+    ".deleteBtn",
+    function () {
 
-            selectedEmployeeId = $(this)
-                .closest("tr")
-                .data("id");
+        selectedEmployeeId = Number($(this).data("id"));
 
-            $("#deletePopup").css(
-                "display",
-                "flex"
-            );
+        $("#deletePopup").show();
+
         }
     );
+
+    $("#cancelDelete").click(function () {
+
+        $("#deletePopup").hide();
+
+        selectedEmployeeId = null;
+
+    });
 
     $("#confirmDelete").click(function(){
 
@@ -134,45 +143,42 @@ $(document).ready(function () {
     });
     
 
+
     function renderEmployees() {
 
-        let rows = "";
+        employeeDataTable.clear();
 
         employees.forEach((employee, index) => {
 
-            rows += `
-                <tr data-id="${employee.id}">
+            employeeDataTable.row.add([
 
-                    <td>${index + 1}</td>
+                index + 1,
 
-                    <td>${employee.name}</td>
+                employee.name,
 
-                    <td>${employee.email}</td>
+                employee.email,
 
-                    <td>${employee.department}</td>
+                employee.department,
 
-                    <td>₹${employee.salary.toLocaleString()}</td>
+                "$" + employee.salary.toLocaleString(),
 
-                    <td>${employee.joiningDate}</td>
+                employee.joiningDate,
 
-                    <td>
+                `
+                <button
+                    class="btn btn-danger btn-sm deleteBtn"
+                    data-id="${employee.id}">
+                    Delete
+                </button>
+                `
+            ]);
 
-                        <button
-                            class="btn btn-danger btn-sm deleteBtn">
-
-                            Delete
-
-                        </button>
-
-                    </td>
-
-                </tr>
-            `;
         });
 
-        $("#employeeTable tbody").html(rows);
+        employeeDataTable.draw();
 
     }
+
 
     function renderActivities() {
 
@@ -246,5 +252,6 @@ $(document).ready(function () {
     $( function() {
         $( "#joiningDate" ).datepicker();
     } );
+
 
 });

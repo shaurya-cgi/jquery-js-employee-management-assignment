@@ -5,9 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Employee Dashboard</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.14.2/themes/base/jquery-ui.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/2.3.8/css/dataTables.dataTables.css" />
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://code.jquery.com/ui/1.14.2/jquery-ui.js"></script>
+    <script src="https://cdn.datatables.net/2.3.8/js/dataTables.js"></script>
+    <link rel="stylesheet" href="style.css">
     <script src="app.js"></script>
 </head>
 
@@ -152,22 +155,12 @@
 
                     <div class="row mb-3">
 
-                        <div class="col-md-6">
-
-                            <input
-                                type="text"
-                                id="searchInput"
-                                class="form-control"
-                                placeholder="Search Employee">
                         </div>
-
-
-                    </div>
-
-                    <table
-                        class="table table-hover"
+                        
+                        <table
+                        class="table table-striped"
                         id="employeeTable">
-
+                        
                         <thead class="table-light">
 
                         <tr>
@@ -271,10 +264,7 @@
                                 Joining Date
                             </label>
 
-                            <input
-                                type="text"
-                                id="joiningDate"
-                                >
+                            <input type="text" id="joiningDate" class="form-control">
 
                         </div>
 

@@ -2,6 +2,10 @@
 
 A client-side employee management web application built with HTML, CSS, JavaScript, and jQuery.
 
+## Screenshot
+<img width="1362" height="674" alt="image" src="https://github.com/user-attachments/assets/7658fe42-30f2-49c0-9722-610acbc0a6fe" />
+
+
 ## Features
 
 - **Add Employees** — Fill in the form with name, email, department, salary, and joining date

@@ -160,7 +160,7 @@ $(document).ready(function () {
 
                 employee.department,
 
-                "$" + employee.salary.toLocaleString(),
+                "₹" + employee.salary.toLocaleString(),
 
                 employee.joiningDate,
 
